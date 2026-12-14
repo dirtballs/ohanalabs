@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from '@phosphor-icons/react/ssr';
-import { appList, comingSoonApps, previewApps, releasedApps, type AppData } from './apps/app-data';
+import { appList, comingSoonApps, forClient, previewApps, releasedApps, type AppData } from './apps/app-data';
 import { SiteNav } from './site-chrome';
 import { WaveMark } from './wave-mark';
 import { AppStack } from './app-stack';
@@ -57,7 +57,7 @@ export default async function Home() {
     steady,
     jade,
     ...appList.filter((a) => a.slug !== 'steady' && a.slug !== 'jade-run'),
-  ].map((a) => withSale(a));
+  ].map((a) => forClient(withSale(a)));
   const latest = await getLatestReleases(appList);
 
   return (
