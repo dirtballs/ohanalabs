@@ -31,6 +31,13 @@ export type AppData = {
   /** Short release title for latestVersion, shown in the New this week strip
    *  only while the App Store still reports that same version. */
   latestHeadline?: string;
+  /** A version that is not on the App Store yet. Renders nothing while
+   *  released is false; set it to true when Apple lists the version. */
+  upcoming?: {
+    version: string;
+    released: boolean;
+    whatsNew: string[];
+  };
   /** Optional "New in x.y" blocks on the app page, newest first. */
   whatsNew?: {
     title: string;
@@ -207,19 +214,20 @@ export const appList: AppData[] = [
     },
     latestVersion: '5.3.1',
     latestReleaseDate: '2026-11-20',
-    latestHeadline: 'Notifications you can trust',
+    /* 6.0 is not on the App Store. Nothing below renders until released is
+       set to true; draft bullets come from Xcode Bot's review doc, not final
+       release notes. The Latest update line follows the App Store lookup. */
+    upcoming: {
+      version: '6.0',
+      released: false,
+      whatsNew: [
+        'Hourly trends: drag across temperature and rain-chance charts for the next 24 hours.',
+        'Year in review (Ultra): pick one of the last five years to see record highs and lows, total rain and the longest wet streaks.',
+        'Widget gallery: preview the real home screen widgets in Settings, including StandBy colors.',
+        'New app looks: Classic, Storm, Sunrise and Night. The three alternates are Ultra.',
+      ],
+    },
     whatsNew: [
-      {
-        title: 'New in 5.3.1',
-        items: [
-          'Heat and freeze alerts now work properly in Celsius.',
-          'Quiet hours hold alerts until morning instead of dropping them.',
-          'One storm now means one alert, not three.',
-          'A new Rain Now alert when it’s already raining where you are.',
-          'A new StandBy Outlook widget with seven accent colors, an hourly strip and daily range bars.',
-          'On iPhone Duo, the navigation rail stays put when you open the phone.',
-        ],
-      },
       {
         title: 'New in 5.3',
         items: [
@@ -767,6 +775,15 @@ export const comingSoonApps = appList.filter((app) => app.releaseStage === 'comi
 export function getAppBySlug(slug: string) {
   const app = appList.find((a) => a.slug === slug);
   return app ? withSale(app) : undefined;
+}
+
+/** The app without `upcoming`. Use it for anything handed to a client
+ *  component, so draft notes for an unreleased version never reach the page
+ *  payload. The app page reads `upcoming` on the server only. */
+export function forClient(app: AppData): AppData {
+  const rest = { ...app };
+  delete rest.upcoming;
+  return rest;
 }
 
 /** Live apps whose latest release is within the last 14 days, newest first. */

@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AppStoreLogo, ArrowRight } from '@phosphor-icons/react/ssr';
-import { appList, getAppBySlug } from '../app-data';
+import { appList, forClient, getAppBySlug } from '../app-data';
 import type { AppData } from '../app-data';
 import { SiteNav } from '../../site-chrome';
 import { AppVisual } from '../../app-visual';
@@ -133,12 +133,17 @@ export default async function AppDetailPage({ params }: PageProps) {
                 </div>
               </div>
 
-              <AppVisual app={app} />
+              <AppVisual app={forClient(app)} />
             </div>
           </div>
         </section>
 
-        {app.whatsNew?.map((block) => (
+        {[
+          ...(app.upcoming?.released
+            ? [{ title: `New in ${app.upcoming.version}`, items: app.upcoming.whatsNew }]
+            : []),
+          ...(app.whatsNew ?? []),
+        ].map((block) => (
           <section key={block.title} className="border-b border-white/5">
             <div className="mx-auto grid max-w-6xl gap-6 px-5 py-16 sm:px-8 lg:grid-cols-[0.35fr_1fr] lg:gap-16 lg:py-20">
               <h2 className="text-2xl font-semibold tracking-heading text-sand-100">{block.title}</h2>
