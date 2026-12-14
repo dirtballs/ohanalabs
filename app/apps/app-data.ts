@@ -220,11 +220,13 @@ export const appList: AppData[] = [
     upcoming: {
       version: '6.0',
       released: false,
+      // Headline: From the next hour to the whole year
       whatsNew: [
-        'Hourly trends: drag across temperature and rain-chance charts for the next 24 hours.',
-        'Year in review (Ultra): pick one of the last five years to see record highs and lows, total rain and the longest wet streaks.',
-        'Widget gallery: preview the real home screen widgets in Settings, including StandBy colors.',
-        'New app looks: Classic, Storm, Sunrise and Night. The three alternates are Ultra.',
+        'Explore the next 24 hours: drag across temperature and precipitation together, and tap a reading to see that hour.',
+        'Your year in weather: warmest highs, coldest lows, precipitation totals and wet streaks for a place. Sharing a recap needs Ultra.',
+        'A clearer StandBy: the small outlook puts current conditions and the next four hours up front, and the larger ones add daily temperature ranges.',
+        'More careful rain timing: brief or uncertain showers don\'t get an exact start time, and an expired Live Activity tells you when it needs a refresh.',
+        'Make it yours: pick your home screen widget spacing, and Ultra adds Storm, Sunrise and Night app icons.',
       ],
     },
     whatsNew: [
