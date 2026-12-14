@@ -9,6 +9,10 @@ import { SiteNav } from '../../site-chrome';
 import { AppVisual } from '../../app-visual';
 import { BackLink, SiteFooter } from '../../page-shell';
 import { ldString, softwareAppLd } from '../../ai-facts';
+import { SaleNotice } from '../../sale-notice';
+
+/* Re-render hourly so a sale notice drops off soon after its end date. */
+export const revalidate = 3600;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -92,6 +96,8 @@ export default async function AppDetailPage({ params }: PageProps) {
                 </p>
 
                 <p className="mt-6 max-w-[60ch] leading-8 text-sand-500">{app.longDescription}</p>
+
+                <SaleNotice slug={app.slug} variant="banner" />
 
                 <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-6">
                   <div>
