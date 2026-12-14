@@ -9,6 +9,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { AppStoreLogo, ArrowRight } from '@phosphor-icons/react';
 import type { AppData } from './apps/app-data';
+import { SaleNotice } from './sale-notice';
 import { formatReleaseDate, type LatestRelease } from './store-facts';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -123,6 +124,8 @@ export function AppStack({
                 {app.releaseStage === 'app-store' && app.unlockPrice ? (
                   <p className="mt-3 text-xs font-medium tracking-wide text-sand-600">{app.unlockPrice}</p>
                 ) : null}
+
+                {app.releaseStage === 'app-store' ? <SaleNotice slug={app.slug} variant="line" /> : null}
 
                 {app.releaseStage === 'app-store' && latest[app.slug] ? (
                   <p className="mt-1.5 text-xs text-sand-600">

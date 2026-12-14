@@ -1,3 +1,6 @@
+import { JADE_ULTRA, SKYLIGHT_ULTRA, STEADY_LIFETIME, STEADY_PREMIUM } from '../prices';
+import { withSale } from '../sales';
+
 export type AppData = {
   slug: string;
   name: string;
@@ -55,10 +58,6 @@ export type AppData = {
   }>;
 };
 
-const STEADY_PREMIUM = '$4.99';
-const STEADY_LIFETIME = '$99.99';
-const SKYLIGHT_ULTRA = '$19.99';
-const JADE_ULTRA = '$4.99';
 
 export const appList: AppData[] = [
   {
@@ -206,10 +205,21 @@ export const appList: AppData[] = [
       label: 'Download on the App Store',
       href: 'https://apps.apple.com/us/app/skylight-weather-radar/id6769922192',
     },
-    latestVersion: '5.3',
-    latestReleaseDate: '2026-11-10',
-    latestHeadline: 'Rain alerts, rebuilt',
+    latestVersion: '5.3.1',
+    latestReleaseDate: '2026-11-20',
+    latestHeadline: 'Notifications you can trust',
     whatsNew: [
+      {
+        title: 'New in 5.3.1',
+        items: [
+          'Heat and freeze alerts now work properly in Celsius.',
+          'Quiet hours hold alerts until morning instead of dropping them.',
+          'One storm now means one alert, not three.',
+          'A new Rain Now alert when it’s already raining where you are.',
+          'A new StandBy Outlook widget with seven accent colors, an hourly strip and daily range bars.',
+          'On iPhone Duo, the navigation rail stays put when you open the phone.',
+        ],
+      },
       {
         title: 'New in 5.3',
         items: [
@@ -755,7 +765,8 @@ export const previewApps = appList.filter((app) => app.releaseStage === 'testfli
 export const comingSoonApps = appList.filter((app) => app.releaseStage === 'coming-soon');
 
 export function getAppBySlug(slug: string) {
-  return appList.find((app) => app.slug === slug);
+  const app = appList.find((a) => a.slug === slug);
+  return app ? withSale(app) : undefined;
 }
 
 /** Live apps whose latest release is within the last 14 days, newest first. */

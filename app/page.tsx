@@ -7,11 +7,12 @@ import { WaveMark } from './wave-mark';
 import { AppStack } from './app-stack';
 import { HeroFocus, type HeroApp } from './hero-focus';
 import { Reveal, RevealGroup, RevealItem } from './reveal';
+import { withSale } from './sales';
 import { getLatestReleases, recentFromLatest } from './store-facts';
 
 /* The Latest update lines and the New this week strip read the App Store
-   lookup, cached for six hours, so the page re-renders on that cadence. */
-export const revalidate = 21600;
+   lookup, cached, so the page re-renders hourly (which also drops sale copy after its end date). */
+export const revalidate = 3600;
 
 const CUSTOM_APP_MAIL = 'mailto:support@ohanalabs.app?subject=Custom%20iOS%20macOS%20app';
 
@@ -56,7 +57,7 @@ export default async function Home() {
     steady,
     jade,
     ...appList.filter((a) => a.slug !== 'steady' && a.slug !== 'jade-run'),
-  ];
+  ].map((a) => withSale(a));
   const latest = await getLatestReleases(appList);
 
   return (
