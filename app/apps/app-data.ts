@@ -212,21 +212,20 @@ export const appList: AppData[] = [
       label: 'Download on the App Store',
       href: 'https://apps.apple.com/us/app/skylight-weather-radar/id6769922192',
     },
-    latestVersion: '5.3.1',
-    latestReleaseDate: '2026-11-20',
-    /* 6.0 is not on the App Store. Nothing below renders until released is
-       set to true; draft bullets come from Xcode Bot's review doc, not final
-       release notes. The Latest update line follows the App Store lookup. */
+    latestVersion: '6.0',
+    latestReleaseDate: '2026-12-14',
+    /* 6.0 went live on the App Store on Dec 14, 2026, so released is true and
+       "New in 6.0" renders above 5.3. Bullets are from the App Store 6.0 notes. */
     upcoming: {
       version: '6.0',
-      released: false,
-      // Headline: From the next hour to the whole year
+      released: true,
+      // Intro: Has the rain moved? Is there still time for a walk? Skylight 6.0 makes it easier to see what's changed since you last checked the forecast.
       whatsNew: [
-        'Explore the next 24 hours: drag across temperature and precipitation together, and tap a reading to see that hour.',
-        'Your year in weather: warmest highs, coldest lows, precipitation totals and wet streaks for a place. Sharing a recap needs Ultra.',
-        'A clearer StandBy: the small outlook puts current conditions and the next four hours up front, and the larger ones add daily temperature ranges.',
-        'More careful rain timing: brief or uncertain showers don\'t get an exact start time, and an expired Live Activity tells you when it needs a refresh.',
-        'Make it yours: pick your home screen widget spacing, and Ultra adds Storm, Sunrise and Night app icons.',
+        "See what changed: tap the forecast update on Home to compare earlier and current predictions side by side, including when rain or snow is expected, how much the high has shifted, and whether tomorrow's chance of rain has changed.",
+        'Hourly Trends: follow temperature and precipitation together to spot a dry stretch between showers or see how quickly it cools down after sunset.',
+        'Forecast Desk on iPhone Duo: unfold your phone to keep current conditions on the left while you browse the next eight hours, the week ahead and radar on the right.',
+        'Year in Review: open Time Travel and choose a place to look back at its year in weather.',
+        'Cleaner Home Screen and StandBy widgets, with extra care for the smallest sizes.',
       ],
     },
     whatsNew: [
