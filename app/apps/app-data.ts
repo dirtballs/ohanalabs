@@ -196,9 +196,9 @@ export const appList: AppData[] = [
     category: 'Weather',
     headline: 'A focused weather app for people who want clarity instead of clutter.',
     shortDescription:
-      'Skylight 5.0 puts your local forecaster’s own write-up next to your forecast. On iPhone Duo it opens as a two-page spread, shows a Cover Brief when folded, and stands up in Tabletop view. New in 5.3: rain alerts that tell you when rain starts and how long it’ll last, right on your Lock Screen. Free to download.',
+      'Skylight 6.0 lets you tap the forecast update on Home to compare earlier and current forecasts side by side. Hourly Trends follows temperature and precipitation for the next 24 hours. Home Screen and StandBy widgets have cleaner spacing and alignment, especially in the smallest sizes. Free to download.',
     longDescription:
-      'Skylight is a privacy-first weather app built for people who want to understand what is happening outside without ads, noise, account walls, or subscription games.',
+      'Skylight is a privacy-first weather app built for people who want to understand what is happening outside without ads, noise, account walls, or subscription games. Skylight 6.0 lets you compare earlier and current forecasts side by side from Home, and Hourly Trends follows temperature and precipitation for the next 24 hours. Unfold iPhone Duo to use Forecast Desk. Home Screen and StandBy widgets have cleaner spacing and alignment. Choose a place in Time Travel to explore its Year in Review.',
     iconSrc: '/apps/skylight-icon.png',
     iconAlt: 'Skylight: Weather & Radar app icon',
     releaseStage: 'app-store',
